@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Lady</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- فقط صورة المعاينة -->
+   <meta property="og:image" content="https://sweetladyabaya.github.io/img/img/looogooo.png" />
+
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية متحركة بالنجوم */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.3), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.2), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.4), transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255, 255, 255, 0.2), transparent),
+                radial-gradient(2px 2px at 160px 30px, rgba(255, 255, 255, 0.3), transparent);
+            animation: sparkle 8s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            margin-top: 5vh;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* شعار المتجر */
+        .logo {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #90616c, #90616c, #fff8dc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            letter-spacing: 2px;
+        }
+
+        /* رسالة الترحيب */
+        .welcome-text {
+            margin-bottom: 40px;
+        }
+
+        .welcome-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fecfef, #fecfef, #fecfef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255, 154, 158, 0.3);
+        }
+
+        .welcome-text p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        .abaya-emoji {
+            font-size: 2rem;
+            margin: 0 10px;
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.8));
+        }
+
+        /* قائمة الشروط */
+        .welcome-text ul {
+            list-style: none;
+            padding: 0;
+            text-align: right;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .welcome-text li {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border-right: 4px solid #90616c;
+            color: rgba(255, 255, 255, 0.85);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .welcome-text li:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(-5px);
+        }
+
+        .welcome-text li::before {
+            content: '✨';
+            margin-left: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* زر الانستقرام */
+        #instagram-login {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            gap: 15px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 10px 30px rgba(131, 58, 180, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            min-width: 280px;
+        }
+
+        #instagram-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        #instagram-login:hover::before {
+            left: 100%;
+        }
+
+        #instagram-login:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 
+                0 20px 40px rgba(131, 58, 180, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        #instagram-login:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .insta-icon {
+            width: 28px;
+            height: 28px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* أيقونة انستقرام بدلاً من الصورة */
+        .instagram-icon {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* تأثيرات إضافية */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #d4af37;
+            border-radius: 50%;
+            animation: twinkle 2s linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .sparkle:nth-child(1) { top: 20%; left: 20%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 80%; right: 30%; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { bottom: 20%; left: 60%; animation-delay: 1s; }
+
+        /* استجابة للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 30px 20px;
+                margin-top: 20px;
+            }
+            
+            .brand-name {
+                font-size: 2.2rem;
+            }
+            
+            .welcome-text h1 {
+                font-size: 1.8rem;
+            }
+            
+            .welcome-text p {
+                font-size: 1.1rem;
+            }
+            
+            #instagram-login {
+                min-width: 250px;
+                padding: 16px 30px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* تأثير الجسيمات المتحركة */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.3);
+            font-size: 20px;
+            animation: floatUp 15s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الجسيمات المتحركة -->
+    <div class="floating-hearts">
+        <div class="heart" style="left: 10%; animation-delay: 0s;">🎀</div>
+        <div class="heart" style="left: 20%; animation-delay: 2s;">✨</div>
+        <div class="heart" style="left: 30%; animation-delay: 4s;">💖</div>
+        <div class="heart" style="left: 40%; animation-delay: 6s;">🎀</div>
+        <div class="heart" style="left: 50%; animation-delay: 8s;">🎀</div>
+        <div class="heart" style="left: 60%; animation-delay: 10s;">✨</div>
+        <div class="heart" style="left: 70%; animation-delay: 12s;">💖</div>
+        <div class="heart" style="left: 80%; animation-delay: 14s;">🎀</div>
+        <div class="heart" style="left: 90%; animation-delay: 1s;">🎀</div>
+    </div>
+
+    <!-- النجوم المتلألئة -->
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+    <div class="container">
+        <!-- شعار المتجر -->
+        <div class="logo">
+            <img src="./img/looogooo.png" alt="Sweet Lady Logo">
+            <div class="brand-name"></div>
+        </div>
+
+        <!-- رسالة الترحيب والشروط -->
+        <div class="welcome-text">
+            <h1>مرحباً بكم في مسابقة 
+                Sweet Lady</h1>
+            <p> <span class="abaya-emoji"></span></p>
+            <ul>
+                <li>كل حساب إنستقرام يحق له صوت واحد فقط لتجنب الغش</li>
+                <li>سيتم استبعاد الحسابات الوهمية من التصويت</li>
+                <li>الفائزة سيتم الإعلان عنها على الحساب الرسمي</li>
+            </ul>
+        </div>
+
+        <!-- زر تسجيل الدخول -->
+        <button id="instagram-login">
+            <i class="fab fa-instagram instagram-icon"></i>
+            Login with Instagram
+        </button>
+    </div>
+
+    <script>
+        // عند الضغط على زر الانستقرام
+        document.getElementById('instagram-login').addEventListener('click', function() {
+            // إضافة تأثير بصري عند الضغط
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+                // توجه مؤقت إلى رابط الانستقرام
+                window.location.href = 'https://sweetladyabaya.github.io/instagram/instagram/instagram.html';
+            }, 150);
+        });
+
+        // إضافة تأثير الجسيمات المتحركة
+        function createFloatingElement() {
+            const elements = ['🎀', '✨', '💖', '🌟'];
+            const element = document.createElement('div');
+            element.className = 'heart';
+            element.textContent = elements[Math.floor(Math.random() * elements.length)];
+            element.style.left = Math.random() * 100 + '%';
+            element.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            element.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            
+            document.querySelector('.floating-hearts').appendChild(element);
+            
+            // إزالة العنصر بعد انتهاء الحركة
+            setTimeout(() => {
+                element.remove();
+            }, 20000);
+        }
+
+        // إنشاء جسيمات جديدة كل فترة
+        setInterval(createFloatingElement, 3000);
+    </script>
+</body>
+</html>
